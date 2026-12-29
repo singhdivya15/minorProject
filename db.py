@@ -15,9 +15,11 @@ from datetime import datetime, timezone
 from typing import Optional, Tuple
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "data")
+if os.environ.get("VERCEL"):
+    DATA_DIR = "/tmp"
+else:
+    DATA_DIR = os.path.join(BASE_DIR, "data")
 DB_PATH = os.path.join(DATA_DIR, "navsphere.db")
-
 
 def get_connection():
     os.makedirs(DATA_DIR, exist_ok=True)
